@@ -77,6 +77,38 @@ body {
     margin-right: 10px;
 }
 
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theme-toggle-btn {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 2px solid var(--input-border);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--input-focus);
+    color: white;
+    border-color: var(--input-focus);
+    transform: scale(1.1);
+}
+
+.theme-toggle-btn i {
+    font-size: 1.1rem;
+}
+
 .add-note-btn {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
