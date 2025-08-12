@@ -2,6 +2,9 @@
 
 A beautiful, modern notes application built with HTML, CSS, and JavaScript. This app allows you to create, edit, delete, and search through your notes with a clean and intuitive interface.
 
+Made with Cursor AI. 
+
+
 ## Features
 
 - ✨ **Create Notes**: Add new notes with titles and content
