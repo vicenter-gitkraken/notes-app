@@ -3,9 +3,11 @@ class NotesApp {
         this.notes = JSON.parse(localStorage.getItem('notes')) || [];
         this.currentNoteId = null;
         this.isEditing = false;
+        this.currentTheme = localStorage.getItem('theme') || 'light';
         
         this.initializeElements();
         this.bindEvents();
+        this.applyTheme();
         this.renderNotes();
     }
 
@@ -27,6 +29,12 @@ class NotesApp {
         this.closeModal.addEventListener('click', () => this.closeModalHandler());
         this.cancelBtn.addEventListener('click', () => this.closeModalHandler());
         this.noteForm.addEventListener('submit', (e) => this.handleFormSubmit(e));
+        
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => this.toggleTheme());
+        }
         
         // Close modal when clicking outside
         this.noteModal.addEventListener('click', (e) => {
@@ -332,6 +340,33 @@ class NotesApp {
                 </div>
             </div>
         `).join('');
+    }
+
+    // Theme management methods
+    applyTheme() {
+        document.documentElement.setAttribute('data-theme', this.currentTheme);
+        this.updateThemeIcon();
+    }
+
+    toggleTheme() {
+        this.currentTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', this.currentTheme);
+        this.applyTheme();
+        
+        // Show theme change notification
+        const themeText = this.currentTheme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled';
+        this.showNotification(themeText, 'info');
+    }
+
+    updateThemeIcon() {
+        const themeIcon = document.getElementById('themeIcon');
+        if (themeIcon) {
+            if (this.currentTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
     }
 }
 
