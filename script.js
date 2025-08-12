@@ -385,22 +385,23 @@ document.addEventListener('DOMContentLoaded', () => {
             left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            color: #718096;
+            color: var(--text-muted);
         }
         
         .search-box input {
             width: 100%;
             padding: 12px 12px 12px 40px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid var(--input-border);
             border-radius: 25px;
             font-size: 1rem;
-            background: white;
+            background: var(--bg-card);
+            color: var(--text-primary);
             transition: all 0.2s ease;
         }
         
         .search-box input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: var(--input-focus);
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
         

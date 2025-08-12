@@ -58,15 +58,16 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--bg-secondary);
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px var(--shadow-color);
     backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
 }
 
 .header h1 {
-    color: #4a5568;
+    color: var(--text-secondary);
     font-size: 2rem;
     font-weight: 600;
 }
@@ -106,18 +107,18 @@ body {
 }
 
 .note-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--bg-card);
     border-radius: 15px;
     padding: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px var(--shadow-color);
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-color);
 }
 
 .note-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 40px var(--shadow-color);
 }
 
 .note-header {
@@ -130,19 +131,19 @@ body {
 .note-title {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #2d3748;
+    color: var(--text-secondary);
     margin-bottom: 5px;
     word-wrap: break-word;
 }
 
 .note-date {
     font-size: 0.8rem;
-    color: #718096;
+    color: var(--text-muted);
     margin-bottom: 10px;
 }
 
 .note-content {
-    color: #4a5568;
+    color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 20px;
     word-wrap: break-word;
@@ -188,13 +189,13 @@ body {
 }
 
 .modal-content {
-    background: white;
+    background: var(--modal-bg);
     margin: 5% auto;
     padding: 0;
     border-radius: 15px;
     width: 90%;
     max-width: 500px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 20px 60px var(--shadow-color);
     animation: modalSlideIn 0.3s ease;
 }
 
@@ -252,24 +253,26 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #2d3748;
+    color: var(--text-secondary);
 }
 
 .form-group input,
 .form-group textarea {
     width: 100%;
     padding: 12px;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--input-border);
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.2s ease;
     font-family: inherit;
+    background: var(--bg-card);
+    color: var(--text-primary);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: var(--input-focus);
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -301,12 +304,12 @@ body {
 }
 
 .btn-secondary {
-    background: #e2e8f0;
-    color: #4a5568;
+    background: var(--btn-secondary-bg);
+    color: var(--text-secondary);
 }
 
 .btn-secondary:hover {
-    background: #cbd5e0;
+    background: var(--btn-secondary-hover);
 }
 
 /* Empty State */
